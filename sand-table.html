@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kinetic Sand Art Table | Engineering Portfolio</title>
+  <style>
+    :root {
+      --navy: #17365d;
+      --blue: #3976a8;
+      --ink: #202a35;
+      --muted: #657384;
+      --paper: #f7f9fc;
+      --line: #e1e7ef;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      background: white;
+      border-bottom: 1px solid var(--line);
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: var(--navy);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .hero {
+      background: white;
+      padding: 85px 7% 75px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-inner, .content {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .eyebrow, .section-label {
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      color: var(--navy);
+      font-size: clamp(2.3rem, 5vw, 3.8rem);
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 720px;
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      margin-top: 30px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .project-meta strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    section {
+      padding: 65px 7%;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h2 {
+      color: var(--navy);
+      font-size: 1.85rem;
+      margin-bottom: 18px;
+      letter-spacing: -0.025em;
+    }
+
+    h3 {
+      color: var(--navy);
+      font-size: 1.2rem;
+      margin: 30px 0 10px;
+    }
+
+    p {
+      color: var(--muted);
+      max-width: 820px;
+      margin-bottom: 16px;
+    }
+
+    ul {
+      color: var(--muted);
+      margin: 12px 0 20px 22px;
+      max-width: 820px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .placeholder {
+      background: #e9eff6;
+      border: 1px dashed #b6c6d8;
+      border-radius: 6px;
+      min-height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 25px;
+      color: var(--muted);
+      margin: 25px 0;
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin: 25px 0;
+    }
+
+    .info-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .info-card h3 {
+      margin-top: 0;
+    }
+
+    .info-card p {
+      margin-bottom: 0;
+    }
+
+    .note {
+      border-left: 3px solid var(--blue);
+      padding: 14px 20px;
+      background: white;
+      margin: 25px 0;
+    }
+
+    .note p {
+      margin: 0;
+    }
+
+    .repo-link {
+      display: inline-block;
+      background: var(--navy);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 4px;
+      margin-top: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .repo-link:hover {
+      background: var(--blue);
+      text-decoration: none;
+    }
+
+    footer {
+      background: white;
+      padding: 28px 7%;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      nav {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .two-column {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 50px 7%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">ENGINEERING PORTFOLIO</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="#overview">Overview</a>
+      <a href="#design">Design</a>
+      <a href="#testing">Testing</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">Mechatronics · ME 5305 · Fall 2026</div>
+        <h1>Kinetic Sand Art Table</h1>
+        <p>
+          Design and development of an automated kinetic sand table
+          integrating mechanical motion, custom electronics, and
+          embedded control.
+        </p>
+
+        <div class="project-meta">
+          <div>
+            <strong>Course</strong>
+            ME 5305
+          </div>
+          <div>
+            <strong>Controller</strong>
+            STM32G431
+          </div>
+          <div>
+            <strong>Motion Architecture</strong>
+            CoreXY
+          </div>
+          <div>
+            <strong>Project Period</strong>
+            Fall 2026
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="overview">
+      <div class="content">
+        <div class="section-label">01 / Overview</div>
+        <h2>Project Overview</h2>
+        <p>
+          The kinetic sand art table is a mechatronic system designed
+          to move a magnetic drawing element beneath a sand surface,
+          producing patterns through controlled motion.
+        </p>
+        <p>
+          The project brings together mechanical design, motor control,
+          electronics, PCB development, and embedded firmware. The
+          system uses a CoreXY motion architecture driven by stepper
+          motors and an STM32 microcontroller.
+        </p>
+
+        <div class="placeholder">
+          Main project photograph or video still<br>
+          Replace this placeholder with an image of the assembled table.
+        </div>
+
+        <h3>System Objectives</h3>
+        <ul>
+          <li>Develop a coordinated two-axis motion system.</li>
+          <li>Integrate stepper motor drivers and a custom control PCB.</li>
+          <li>Implement manual input and programmed motion modes.</li>
+          <li>Integrate mechanical, electrical, and firmware subsystems.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="design">
+      <div class="content">
+        <div class="section-label">02 / System Design</div>
+        <h2>System Architecture</h2>
+        <p>
+          The system is organized around a microcontroller-based
+          control board that interfaces with motor drivers, user
+          inputs, and the mechanical motion system.
+        </p>
+
+        <div class="placeholder">
+          System block diagram<br>
+          Add a diagram showing the STM32, motor drivers, motors,
+          potentiometers, limit switches, and power distribution.
+        </div>
+
+        <div class="two-column">
+          <div class="info-card">
+            <h3>Mechanical System</h3>
+            <p>
+              The CoreXY mechanism coordinates two stepper motors
+              to produce motion in the X and Y directions. Mechanical
+              components support the motion system and drawing element.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3>Electrical System</h3>
+            <p>
+              A custom PCB integrates the microcontroller interface,
+              motor drivers, power regulation, and user input connections.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3>Embedded Control</h3>
+            <p>
+              The STM32G431 microcontroller coordinates motor signals,
+              reads user inputs, and manages the system's operating modes.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3>User Interface</h3>
+            <p>
+              Physical controls provide manual input and allow the user
+              to select between operating modes.
+            </p>
+          </div>
+        </div>
+
+        <h3>PCB Development</h3>
+        <p>
+          The custom PCB was designed in Autodesk Fusion Electronics.
+          The design process included schematic development, component
+          libraries, footprints, board layout, and design rule checking.
+        </p>
+
+        <div class="placeholder">
+          PCB layout image<br>
+          Add a screenshot of the completed PCB design.
+        </div>
+
+        <h3>Mechanical Design</h3>
+        <p>
+          Mechanical design and integration support the CoreXY motion
+          architecture, motor mounting, and physical user interface.
+        </p>
+
+        <div class="placeholder">
+          Mechanical CAD images<br>
+          Add relevant CAD models, assembly photographs, or fabrication images.
+        </div>
+      </div>
+    </section>
+
+    <section id="firmware">
+      <div class="content">
+        <div class="section-label">03 / Firmware</div>
+        <h2>Embedded Software</h2>
+        <p>
+          The embedded system is built around the STM32G431
+          microcontroller. Firmware coordinates the motor drivers,
+          reads user inputs, and manages motion behavior.
+        </p>
+
+        <h3>Control Hardware</h3>
+        <ul>
+          <li>STM32G431 microcontroller</li>
+          <li>TMC2209 stepper motor drivers</li>
+          <li>Two stepper motor control channels</li>
+          <li>Potentiometer inputs for manual control</li>
+          <li>Limit switches for motion reference and homing</li>
+        </ul>
+
+        <h3>Operating Modes</h3>
+        <p>
+          The intended interface includes manual control through
+          potentiometer inputs and a programmed pattern mode.
+          Additional implementation details and verified behavior
+          will be documented as testing is completed.
+        </p>
+
+        <div class="placeholder">
+          Firmware flowchart or control logic diagram
+        </div>
+
+        <a class="repo-link"
+           href="https://github.com/YOUR-USERNAME/ME5305-Sisyphus-Table">
+          View Firmware Repository →
+        </a>
+      </div>
+    </section>
+
+    <section id="testing">
+      <div class="content">
+        <div class="section-label">04 / Testing & Results</div>
+        <h2>Testing and Validation</h2>
+        <p>
+          This section will document subsystem testing, hardware
+          integration, and system-level performance.
+        </p>
+
+        <h3>Validation Evidence</h3>
+        <ul>
+          <li>PCB inspection and electrical bring-up</li>
+          <li>Motor driver and stepper motor testing</li>
+          <li>Manual input response</li>
+          <li>Homing and limit switch behavior</li>
+          <li>Integrated motion and pattern demonstrations</li>
+        </ul>
+
+        <div class="placeholder">
+          Demonstration video or test footage
+        </div>
+
+        <div class="note">
+          <p>
+            Testing results, performance measurements, and limitations
+            will be added as the integrated system is validated.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="repository">
+      <div class="content">
+        <div class="section-label">05 / Project Files</div>
+        <h2>Source Code & Documentation</h2>
+        <p>
+          Firmware, hardware manufacturing files, and supporting
+          documentation are maintained in the project's GitHub repository.
+        </p>
+        <a class="repo-link"
+           href="https://github.com/YOUR-USERNAME/ME5305-Sisyphus-Table">
+          View GitHub Repository →
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="index.html">← Back to Portfolio</a>
+    <p>ME 5305 · Fall 2026</p>
+  </footer>
+
+</body>
+</html>
