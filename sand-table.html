@@ -292,7 +292,10 @@
         <div class="section-label">01 / Overview</div>
         <h2>Project Overview</h2>
         <p>
-          The kinetic sand table is a decorative piece that creates patterns by rolling a steel ball through a layer of sand. 
+         The Sisyphus table is a decorative piece that creates patterns by rolling a steel ball through a layer of sand. 
+          It features two modes–manual and automatic. The automatic mode can draw four different programmed patterns: 
+          a spiral, rose, spirograph, and star. The manual mode allows the user to create their own designs using two knobs, 
+          similar to an Etch a Sketch.
            
         </p>
         <p>
@@ -304,13 +307,19 @@
 
         <img src="Images/IMG_2846.JPG" alt="Kinetic sand art table" style="width: 100%; border-radius: 6px;">
 
-        <h3>System Objectives</h3>
-        <ul>
-          <li>Develop a coordinated two-axis motion system.</li>
-          <li>Integrate stepper motor drivers and a custom control PCB.</li>
-          <li>Implement manual input and programmed motion modes.</li>
-          <li>Integrate mechanical, electrical, and firmware subsystems.</li>
-        </ul>
+        <h3>How it Works</h3>
+        <p>
+        A CoreXY gantry sits below the table’s surface, where two stepper motors drive a magnet using a system of tensioned belts. 
+        The magnet couples with a steel ball above the table's surface, moving it through the sand to create patterns.
+        </p>
+
+        <p>
+        The system is powered by an STM32 microcontroller on a custom-designed PCB. Embedded C software manages motor 
+        control and system operation through a finite state machine. In manual mode, two potentiometers provide analog 
+        voltage inputs that are read by the microcontroller's ADC and translated into motor movement. In automatic mode, 
+        programmed paths are generated using CORDIC-based mathematical calculations.
+
+        </p>
       </div>
     </section>
 
