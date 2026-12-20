@@ -172,6 +172,37 @@ th {
 td {
   color: var(--muted);
 }
+    .architecture-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+  margin: 20px 0 40px;
+}
+
+.architecture-image {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.pcb-image {
+  max-width: 800px;
+  margin: 20px 0;
+}
+
+h4 {
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 25px 0 10px;
+}
+
+@media (max-width: 650px) {
+  .architecture-layout {
+    grid-template-columns: 1fr;
+  }
+}
 
     .placeholder {
       background: #e9eff6;
