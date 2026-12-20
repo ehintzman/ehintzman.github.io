@@ -339,85 +339,97 @@ td {
       </div>
     </section>
 
-    <section id="design">
-      <div class="content">
-        <div class="section-label">02 / System Design</div>
-        <h2>System Architecture</h2>
-        
-        <img src="Images/IMG_2851.JPG" alt="System Architecture" style="width: 80%; border-radius: 6px;">
+    
+<section id="design">
+  <div class="content">
+    <div class="section-label">02 / System Design</div>
+    <h2>System Architecture</h2>
 
-        </div>
+    <div class="architecture-layout">
+      <img
+        src="Images/IMG_2851.JPG"
+        alt="System Architecture"
+        class="architecture-image"
+      >
 
-        <h3>PCB Development</h3>
-        <p>
-         The design started with the development of a custom PCB using Autodesk Fusion Electronics.
-        </p>
-
-        <img src="Images/image1.png" alt="Board Layout" style="width: 80%; border-radius: 6px;">
-
-      <p>
-        We began by determinng the downstream devices, using the design's similarity to a 3D printer to determine an accurate list of 
-        devices the microcontroller would need to control
-      </p>
-
-      
-<h2>Hardware Components</h2>
-
-<table>
-  <tr>
-    <th>Component</th>
-    <th>Qty.</th>
-    <th>Purpose</th>
-  </tr>
-  <tr>
-    <td>NEMA 17 Stepper Motors</td>
-    <td>2</td>
-    <td>Drive the CoreXY gantry and move the magnetic carriage.</td>
-  </tr>
-  <tr>
-    <td>Rotary Potentiometers</td>
-    <td>2</td>
-    <td>Provide manual control through two knobs.</td>
-  </tr>
-  <tr>
-    <td>Limit Switches</td>
-    <td>2</td>
-    <td>Establish the gantry's home position.</td>
-  </tr>
-  <tr>
-    <td>Momentary Push Button</td>
-    <td>1</td>
-    <td>Cycle through programmed patterns.</td>
-  </tr>
-  <tr>
-    <td>Toggle Switch</td>
-    <td>1</td>
-    <td>Switch between manual and automatic modes.</td>
-  </tr>
-  <tr>
-    <td>ST-Link Programmer</td>
-    <td>1</td>
-    <td>Program and debug the STM32 microcontroller.</td>
-  </tr>
-</table>
-
-      <p>
-        This allowed us to determine a suitable microcontroller for out needs: STM32G431RBT6.
-      </p>
-
-
-        <h3>Mechanical Design</h3>
-        <p>
-          Mechanical design and integration support the CoreXY motion
-          architecture, motor mounting, and physical user interface.
-        </p>
-
-        <div class="placeholder">
-          Mechanical CAD images<br>
-          Add relevant CAD models, assembly photographs, or fabrication images.
-        </div>
+      <div>
+        <!-- Add your system architecture explanation here -->
       </div>
-    </section>
+    </div>
+
+    <h3>PCB Development</h3>
+
+    <p>
+      The design started with the development of a custom PCB using Autodesk Fusion Electronics.
+    </p>
+
+    <img
+      src="Images/image1.png"
+      alt="Board Layout"
+      class="architecture-image pcb-image"
+    >
+
+    <p>
+      We began by determinng the downstream devices, using the design's similarity to a 3D printer to determine an accurate list of devices the microcontroller would need to control.
+    </p>
+
+    <h4>Hardware Components</h4>
+
+    <table>
+      <tr>
+        <th>Component</th>
+        <th>Qty.</th>
+        <th>Purpose</th>
+      </tr>
+      <tr>
+        <td>NEMA 17 Stepper Motors</td>
+        <td>2</td>
+        <td>Drive the CoreXY gantry and move the magnetic carriage.</td>
+      </tr>
+      <tr>
+        <td>Rotary Potentiometers</td>
+        <td>2</td>
+        <td>Provide manual control through two knobs.</td>
+      </tr>
+      <tr>
+        <td>Limit Switches</td>
+        <td>2</td>
+        <td>Establish the gantry's home position.</td>
+      </tr>
+      <tr>
+        <td>Momentary Push Button</td>
+        <td>1</td>
+        <td>Cycle through programmed patterns.</td>
+      </tr>
+      <tr>
+        <td>Toggle Switch</td>
+        <td>1</td>
+        <td>Switch between manual and automatic modes.</td>
+      </tr>
+      <tr>
+        <td>ST-Link Programmer</td>
+        <td>1</td>
+        <td>Program and debug the STM32 microcontroller.</td>
+      </tr>
+    </table>
+
+    <p>
+      This allowed us to determine a suitable microcontroller for out needs: STM32G431RBT6.
+    </p>
+
+    <h3>Mechanical Design</h3>
+
+    <p>
+      Mechanical design and integration support the CoreXY motion
+      architecture, motor mounting, and physical user interface.
+    </p>
+
+    <div class="placeholder">
+      Mechanical CAD images
+    </div>
+
+  </div>
+</section>
 
     <section id="firmware">
       <div class="content">
