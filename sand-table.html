@@ -425,7 +425,7 @@ h4 {
 
     <p>
       Using datasheets to determine additional components, we created the schematic and routed the PCB in Autodesk Fusion Electronics.
-      We used JLCPCB to manufacture the board.
+      We used JLCPCB to manufacture the board. A few additional board components needed to be hand-soldered by us.
     </p>
 
       <img
@@ -437,13 +437,27 @@ h4 {
     <h3>Mechanical Design</h3>
 
     <p>
-      Mechanical design and integration support the CoreXY motion
-      architecture, motor mounting, and physical user interface.
+      The gantry design is based on 3D printer mechanics. We selected a 2-belt CoreXY system, as it was best suited to properly
+      holding tension.
     </p>
 
-    <div class="placeholder">
-      Mechanical CAD images
-    </div>
+     <img
+      src="Images/corexy.jpeg"
+      alt="Board Layout"
+      class="architecture-image pcb-image"
+    >
+
+    <p> 
+      Metal Rods form an "H" shape, which holds the magnetic carriage. The belts, using a system of pulleys, connect the motors to the carriage,
+      allowing it to move in X, Y, and diagonal directions. The carriage, motor mounts, and pulley mounts were designed using Fusion
+      computer-aided design (CAD) and 3D printed in PLA plastic. 
+    </p>
+
+     <img
+      src="Images/IMG_2851.JPG"
+      alt="Board Layout"
+      class="architecture-image pcb-image"
+    >
 
   </div>
 </section>
