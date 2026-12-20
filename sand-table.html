@@ -150,6 +150,29 @@
       margin-bottom: 8px;
     }
 
+    table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 25px 0;
+  background: white;
+}
+
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  color: var(--navy);
+  background: #edf3f9;
+  font-weight: 600;
+}
+
+td {
+  color: var(--muted);
+}
+
     .placeholder {
       background: #e9eff6;
       border: 1px dashed #b6c6d8;
@@ -320,64 +343,64 @@
       <div class="content">
         <div class="section-label">02 / System Design</div>
         <h2>System Architecture</h2>
-        <p>
-          The system is organized around a microcontroller-based
-          control board that interfaces with motor drivers, user
-          inputs, and the mechanical motion system.
-        </p>
+        
+        <img src="Images/IMG_2851.JPG" alt="System Architecture" style="width: 80%; border-radius: 6px;">
 
-        <div class="placeholder">
-          System block diagram<br>
-          Add a diagram showing the STM32, motor drivers, motors,
-          potentiometers, limit switches, and power distribution.
-        </div>
-
-        <div class="two-column">
-          <div class="info-card">
-            <h3>Mechanical System</h3>
-            <p>
-              The CoreXY mechanism coordinates two stepper motors
-              to produce motion in the X and Y directions. Mechanical
-              components support the motion system and drawing element.
-            </p>
-          </div>
-
-          <div class="info-card">
-            <h3>Electrical System</h3>
-            <p>
-              A custom PCB integrates the microcontroller interface,
-              motor drivers, power regulation, and user input connections.
-            </p>
-          </div>
-
-          <div class="info-card">
-            <h3>Embedded Control</h3>
-            <p>
-              The STM32G431 microcontroller coordinates motor signals,
-              reads user inputs, and manages the system's operating modes.
-            </p>
-          </div>
-
-          <div class="info-card">
-            <h3>User Interface</h3>
-            <p>
-              Physical controls provide manual input and allow the user
-              to select between operating modes.
-            </p>
-          </div>
         </div>
 
         <h3>PCB Development</h3>
         <p>
-          The custom PCB was designed in Autodesk Fusion Electronics.
-          The design process included schematic development, component
-          libraries, footprints, board layout, and design rule checking.
+         The design started with the development of a custom PCB using Autodesk Fusion Electronics.
         </p>
 
-        <div class="placeholder">
-          PCB layout image<br>
-          Add a screenshot of the completed PCB design.
-        </div>
+        <img src="Images/image1.png" alt="Board Layout" style="width: 80%; border-radius: 6px;">
+
+      <p>
+        We began by determinng the downstream devices, using the design's similarity to a 3D printer to determine an accurate list of 
+        devices the microcontroller would need to control
+      </p>
+
+      
+<h2>Hardware Components</h2>
+
+<table>
+  <tr>
+    <th>Component</th>
+    <th>Qty.</th>
+    <th>Purpose</th>
+  </tr>
+  <tr>
+    <td>NEMA 17 Stepper Motors</td>
+    <td>2</td>
+    <td>Drive the CoreXY gantry and move the magnetic carriage.</td>
+  </tr>
+  <tr>
+    <td>Rotary Potentiometers</td>
+    <td>2</td>
+    <td>Provide manual control through two knobs.</td>
+  </tr>
+  <tr>
+    <td>Limit Switches</td>
+    <td>2</td>
+    <td>Establish the gantry's home position.</td>
+  </tr>
+  <tr>
+    <td>Momentary Push Button</td>
+    <td>1</td>
+    <td>Cycle through programmed patterns.</td>
+  </tr>
+  <tr>
+    <td>Toggle Switch</td>
+    <td>1</td>
+    <td>Switch between manual and automatic modes.</td>
+  </tr>
+  <tr>
+    <td>ST-Link Programmer</td>
+    <td>1</td>
+    <td>Program and debug the STM32 microcontroller.</td>
+  </tr>
+</table>
+
 
         <h3>Mechanical Design</h3>
         <p>
