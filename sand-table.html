@@ -506,18 +506,44 @@ h4 {
           Though the final system works, there are many things that could be improved.
         </p>
 
-        <h3>PCB</h3>
+        <h3>PCB Issues</h3>
         <p>
          During PCB bringg-up, we discovered that our internal 3V3 layer was shorted to our internal ground layer. We were lucky enough
-          that another group had done the same and was able to help us problem solve It turns out the culprit was our barrel jack footprint.
+          that another group had done the same and was able to help us problem solve. It turns out the culprit was our barrel jack footprint.
           When we exported the PCB Gerber file to JLC, it incorrectly assigned geometry to the barrel jack through-hole slots. Because the slots
           are oblong rather than traditional circles, it represented the slots as multiple drill circles. Because drill circles are usually 
           plated, the slot holes ended up shorting the layers together by copper-plating the circular geometry through all layers.
-          The solution ended up being fairly simple--remove that portion of the board using a dremmel. 
+          The solution ended up being fairly simple--remove that portion of the board using a dremmel. Then we connectd the barrel jack to the 
+          circuit using thick wires to handle the 12 V input.
         </p>
 
         <p>
-          Our worries were not over though, as we ended up discovering that our motor driver footprints were backward
+          Our worries were not over though, as we ended up discovering that our motor driver footprints were backward. This fix wasn't 
+          too hard fortunately, as we just needed to rotate them 180 degrees. The issue was that we had already soldered both of them to 
+          the board, each containing 18 pins. It's a good thing we ordered two boards.
+        </p>
+
+        <p>
+          We also discovered that the VDDA was not connected to the 3V3 net, which interfered with the potentiometer function. We were able to 
+         successfully solder a wire to connect the nets.
+        </p>
+
+         <h3>Mechanical Issues</h3>
+
+        <p>
+          The belt was the Achilles' heel of the system. If the two belts weren't the right tension, equally tensioned with respect to each 
+          other, and maintaining uniform tension regardless of the carriage position, the system would fail. We lubed the rods, redesigned 
+          the belt clamping system on the carriage, and reinforced the pulleys to help the system remain smooth and robust. Adding tensioners
+          would be a good next step.
+        </p>
+
+        <p>
+          The other main place the mechanical system would fail was in the connection between the magnet and the steel ball. The plywood layer
+          between them was a little bit too thick and the magnet carriage slightly too far from the surface. The plywood also 
+          bowed a little, furthering the distance between the ball and the magnet even more. The magnet would sometimes lose the ball, and the ball 
+          had trouble moving through large amounts of sand, so the layer had to be pretty thin, which made the patterns a bit suboptimal from an 
+          aesthetics perspective. For a second draft, a thinner piece of wood or acrylic, some spacers to bring the magnet up, and possibly a 
+          stronger magnet or larger ball, would help the rolling and pattern mechanisms perform better.
         </p>
 
         <div class="placeholder">
@@ -525,10 +551,7 @@ h4 {
         </div>
 
         <div class="note">
-          <p>
-            Testing results, performance measurements, and limitations
-            will be added as the integrated system is validated.
-          </p>
+         
         </div>
       </div>
     </section>
