@@ -462,41 +462,126 @@ h4 {
   </div>
 </section>
 
-    <section id="firmware">
-      <div class="content">
-        <div class="section-label">03 / Firmware</div>
-        <h2>Embedded Software</h2>
-        <p>
-         This system is coded in C using the STM32IDE.
-        </p>
+      
+<section id="firmware">
+  <div class="content">
 
-        <h3>Control Hardware</h3>
-        <ul>
-          <li>STM32G431 microcontroller</li>
-          <li>TMC2209 stepper motor drivers</li>
-          <li>Two stepper motor control channels</li>
-          <li>Potentiometer inputs for manual control</li>
-          <li>Limit switches for motion reference and homing</li>
-        </ul>
+    <div class="section-label">03 / Firmware</div>
+    <h2>Firmware Development</h2>
 
-        <h3>Operating Modes</h3>
-        <p>
-          The intended interface includes manual control through
-          potentiometer inputs and a programmed pattern mode.
-          Additional implementation details and verified behavior
-          will be documented as testing is completed.
-        </p>
+    <p>
+      The firmware was developed in Embedded C using STM32CubeIDE.
+      A finite state machine (FSM) manages the table's operating modes and
+      coordinates the inputs with the motion system.
+    </p>
 
-        <div class="placeholder">
-          Firmware flowchart or control logic diagram
-        </div>
+    <h3>Finite State Machine</h3>
 
-        <a class="repo-link"
-           href="https://github.com/ehintzman/ME5305-Sisyphus-Table">
-          View Firmware Repository →
-        </a>
-      </div>
-    </section>
+    <p>
+      The main application uses six states to manage system operation.
+      After initialization, the gantry homes both axes using the limit
+      switches before entering the selected operating mode.
+    </p>
+
+    <ul>
+      <li><strong>INIT:</strong> Prepares the motion system for operation.</li>
+      <li><strong>HOMING:</strong> Moves the gantry toward the X and Y limit switches to establish a reference position.</li>
+      <li><strong>READY:</strong> Checks the mode-selection switch and determines the next operating state.</li>
+      <li><strong>MANUAL:</strong> Reads the two potentiometers and moves the carriage in response to knob inputs.</li>
+      <li><strong>PATTERN:</strong> Executes programmed patterns and allows the user to cycle through them and adjust drawing speed.</li>
+      <li><strong>FAULT:</strong> Disables the motors if homing fails or a motion error occurs.</li>
+    </ul>
+
+    <p>
+      The states are defined using a C enumeration and managed through
+      a switch statement in the main program loop.
+    </p>
+
+    <pre><code>typedef enum {
+    ST_INIT = 0,
+    ST_HOMING,
+    ST_READY,
+    ST_MANUAL,
+    ST_PATTERN,
+    ST_FAULT
+} App_State_t;</code></pre>
+
+    <h3>Manual Control</h3>
+
+    <p>
+      In manual mode, two potentiometer knobs act as the X and Y inputs,
+      similar to an Etch-a-Sketch. The potentiometer driver uses the STM32's
+      ADC to convert each analog voltage into a digital value. Eight readings
+      are averaged to reduce variation in the input signal.
+    </p>
+
+    <p>
+      The averaged readings are normalized using calibrated minimum and
+      maximum ADC values, then mapped to positions within the table's
+      available travel range. The firmware compares the requested position
+      with the current carriage position and moves toward the target in
+      small increments. A deadband prevents unnecessary movement from
+      small changes in the knob readings.
+    </p>
+
+    <pre><code>static float pot_frac(uint16_t raw)
+{
+    float f = ((float)raw - POT_RAW_MIN) /
+              (float)(POT_RAW_MAX - POT_RAW_MIN);
+
+    if (f &lt; 0.0f) f = 0.0f;
+    if (f &gt; 1.0f) f = 1.0f;
+
+    return f;
+}</code></pre>
+
+    <h3>Automatic Pattern Generation</h3>
+
+    <p>
+      In automatic mode, the firmware generates programmed paths using
+      mathematical functions. The pattern engine supports four patterns:
+      a spiral, rose, spirograph, and star. Each pattern is calculated
+      as a sequence of coordinates and sent to the motion driver one
+      segment at a time.
+    </p>
+
+    <p>
+      The STM32's hardware CORDIC peripheral is used for trigonometric
+      calculations involved in converting polar coordinates into Cartesian
+      coordinates. The pattern-selection button advances through the
+      available patterns. When a pattern finishes, the firmware automatically
+      starts the next one. The second potentiometer adjusts drawing speed.
+    </p>
+
+    <h3>CoreXY Motion Control</h3>
+
+    <p>
+      The motion driver converts requested Cartesian movements into
+      coordinated step commands for the two motors. For the CoreXY
+      mechanism, motor movements are calculated using:
+    </p>
+
+    <div class="equation">
+      <p>A = X + Y</p>
+      <p>B = X - Y</p>
+    </div>
+
+    <p>
+      The firmware uses a Bresenham-style stepping algorithm to coordinate
+      the two motors and maintain straight-line motion. Direction and step
+      signals are sent to the TMC2209 motor drivers, with timing controlled
+      using the STM32's DWT cycle counter.
+    </p>
+
+    <p>
+      Limit switches are monitored during movement, and the homing routine
+      establishes the reference position for both axes. If a motion error
+      or unexpected limit-switch activation occurs during drawing, the
+      application transitions to the FAULT state and disables the motors.
+    </p>
+
+  </div>
+</section>
 
     <section id="testing">
       <div class="content">
