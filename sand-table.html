@@ -467,9 +467,7 @@ h4 {
         <div class="section-label">03 / Firmware</div>
         <h2>Embedded Software</h2>
         <p>
-          The embedded system is built around the STM32G431
-          microcontroller. Firmware coordinates the motor drivers,
-          reads user inputs, and manages motion behavior.
+         This system is coded in C using the STM32IDE.
         </p>
 
         <h3>Control Hardware</h3>
@@ -503,20 +501,24 @@ h4 {
     <section id="testing">
       <div class="content">
         <div class="section-label">04 / Testing & Results</div>
-        <h2>Testing and Validation</h2>
+        <h2>Bring-up, Testing, and Things We'd do Differently</h2>
         <p>
-          This section will document subsystem testing, hardware
-          integration, and system-level performance.
+          Though the final system works, there are many things that could be improved.
         </p>
 
-        <h3>Validation Evidence</h3>
-        <ul>
-          <li>PCB inspection and electrical bring-up</li>
-          <li>Motor driver and stepper motor testing</li>
-          <li>Manual input response</li>
-          <li>Homing and limit switch behavior</li>
-          <li>Integrated motion and pattern demonstrations</li>
-        </ul>
+        <h3>PCB</h3>
+        <p>
+         During PCB bringg-up, we discovered that our internal 3V3 layer was shorted to our internal ground layer. We were lucky enough
+          that another group had done the same and was able to help us problem solve It turns out the culprit was our barrel jack footprint.
+          When we exported the PCB Gerber file to JLC, it incorrectly assigned geometry to the barrel jack through-hole slots. Because the slots
+          are oblong rather than traditional circles, it represented the slots as multiple drill circles. Because drill circles are usually 
+          plated, the slot holes ended up shorting the layers together by copper-plating the circular geometry through all layers.
+          The solution ended up being fairly simple--remove that portion of the board using a dremmel. 
+        </p>
+
+        <p>
+          Our worries were not over though, as we ended up discovering that our motor driver footprints were backward
+        </p>
 
         <div class="placeholder">
           Demonstration video or test footage
